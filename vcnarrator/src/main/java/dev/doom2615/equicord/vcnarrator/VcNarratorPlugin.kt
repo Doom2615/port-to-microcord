@@ -1,8 +1,15 @@
 package dev.doom2615.equicord.vcnarrator
 
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.ServiceConnection
+import android.os.Bundle
 import android.os.Handler
 import android.os.HandlerThread
-import android.speech.tts.TextToSpeech
+import android.os.IBinder
+import android.os.Message
+import android.os.Messenger
 import com.discord.stores.StoreStream
 import dev.mantikafasi.manticord.plugins.api.ManticordPlugin
 import dev.mantikafasi.manticord.plugins.api.PluginScope
@@ -13,11 +20,25 @@ private const val INTERVAL = 2_000L
 
 class VcNarratorPlugin : ManticordPlugin {
     private var thread: HandlerThread? = null
-    private var speech: TextToSpeech? = null
+    private var context: Context? = null
+    @Volatile private var speech: Messenger? = null
+    private val connection = object : ServiceConnection {
+        override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
+            speech = Messenger(service)
+        }
+
+        override fun onServiceDisconnected(name: ComponentName?) {
+            speech = null
+        }
+    }
 
     override fun start(scope: PluginScope): Completable = Completable.fromAction {
-        val voice = TextToSpeech(scope.applicationContext) {}
-        speech = voice
+        context = scope.applicationContext
+        // The plugin ID is also the package this APK is installed as.
+        val service = Intent().setClassName(scope.pluginId, SpeechService::class.java.name)
+        check(scope.applicationContext.bindService(service, connection, Context.BIND_AUTO_CREATE)) {
+            "Could not start the speech service"
+        }
         val worker = HandlerThread("vcnarrator").apply { start() }
         thread = worker
         val handler = Handler(worker.looper)
@@ -34,7 +55,7 @@ class VcNarratorPlugin : ManticordPlugin {
                     if (current != null && current == channel) {
                         val users = StoreStream.getUsers().getUsers()
                         announcements(members, now) { users[it]?.username ?: "Someone" }
-                            .forEach { voice.speak(it, TextToSpeech.QUEUE_ADD, null, it) }
+                            .forEach(::speak)
                     }
                     channel = current
                     members = now.toSet()
@@ -46,9 +67,14 @@ class VcNarratorPlugin : ManticordPlugin {
 
     override fun stop(): Completable = Completable.fromAction {
         thread?.quit()
-        speech?.shutdown()
         thread = null
+        context?.unbindService(connection)
+        context = null
         speech = null
+    }
+
+    private fun speak(text: String) {
+        speech?.send(Message.obtain().apply { data = Bundle().apply { putString(TEXT, text) } })
     }
 }
 

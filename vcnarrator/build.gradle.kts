@@ -10,3 +10,5 @@ manticordPlugin {
 }
 
 android.defaultConfig.manifestPlaceholders["pluginLabel"] = "VcNarrator"
+
+androidComponents.onVariants { it.sources.manifests.addStaticManifestFile("src/speech/AndroidManifest.xml") }

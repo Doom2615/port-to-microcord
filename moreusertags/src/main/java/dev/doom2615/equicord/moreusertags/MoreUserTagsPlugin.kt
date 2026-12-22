@@ -3,6 +3,7 @@ package dev.doom2615.equicord.moreusertags
 import com.discord.stores.StoreStream
 import dev.doom2615.equicord.loadedMessage
 import dev.doom2615.equicord.messageText
+import dev.doom2615.equicord.serverId
 import dev.mantikafasi.manticord.plugins.api.ManticordPlugin
 import dev.mantikafasi.manticord.plugins.api.PluginScope
 import rx.Completable
@@ -12,7 +13,7 @@ class MoreUserTagsPlugin : ManticordPlugin {
     override fun start(scope: PluginScope): Completable = Completable.fromAction {
         scope.messageText("tag", "User Tag") { context ->
             if (loadedMessage(context.channelId, context.messageId)?.webhookId != null) return@messageText "WEBHOOK"
-            val guildId = context.guildId ?: return@messageText null
+            val guildId = context.serverId ?: return@messageText null
             val userId = context.authorId ?: return@messageText null
             val guilds = StoreStream.getGuilds()
             if (guilds.getGuild(guildId)?.ownerId == userId) return@messageText "OWNER"
