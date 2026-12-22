@@ -151,7 +151,7 @@ fun http(
         connection.connectTimeout = 10_000
         connection.readTimeout = 20_000
         connection.requestMethod = method
-        headers.forEach(connection::setRequestProperty)
+        for ((name, value) in headers) connection.setRequestProperty(name, value)
         if (body != null) {
             connection.doOutput = true
             if ("Content-Type" !in headers) connection.setRequestProperty("Content-Type", "application/json")
