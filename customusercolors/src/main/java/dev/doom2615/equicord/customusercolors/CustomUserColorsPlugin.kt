@@ -2,6 +2,7 @@ package dev.doom2615.equicord.customusercolors
 
 import dev.doom2615.equicord.decorate
 import dev.doom2615.equicord.parsePairs
+import dev.doom2615.equicord.setNameColor
 import dev.mantikafasi.manticord.plugins.api.ManticordPlugin
 import dev.mantikafasi.manticord.plugins.api.PluginScope
 import dev.mantikafasi.manticord.plugins.api.pluginSettings
@@ -24,7 +25,7 @@ class CustomUserColorsPlugin : ManticordPlugin {
                 source = text
                 colors = parseColors(text)
             }
-            colors[message.authorId]?.let { views.author?.setTextColor(it) }
+            colors[message.authorId]?.let { views.author?.setNameColor(it) }
         }
     }
 }

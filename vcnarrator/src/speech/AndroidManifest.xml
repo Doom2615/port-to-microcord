@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+    <application>
+        <service
+            android:name="dev.doom2615.equicord.vcnarrator.SpeechService"
+            android:exported="true" />
+    </application>
+</manifest>

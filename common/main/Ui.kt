@@ -52,7 +52,23 @@ fun PluginScope.menu(
     )
 }
 
+/** The message's server, or null in DMs. Messages loaded from history carry no server ID, their channel does. */
+val PluginMessageContext.serverId: Long?
+    get() = (guildId ?: StoreStream.getChannels().getChannel(channelId)?.guildId)?.takeIf { it > 0 }
+
+/** Colors a name, dropping the role gradient that would otherwise hide the color. */
+fun TextView.setNameColor(color: Int) {
+    paint?.shader = null
+    setTextColor(color)
+}
+
+/** Redraws the chat when a setting changes, so it shows without scrolling away and back. */
+private fun PluginScope.refreshOnChange() {
+    settings.observeChanges().subscribe({ ui.refreshMessages() }, {})
+}
+
 fun PluginScope.decorate(block: (PluginMessageViews, PluginMessageContext) -> Unit) {
+    refreshOnChange()
     ui.registerMessageDecorator(pluginMessageDecorator("decorate", decorate = block))
 }
 
@@ -63,6 +79,7 @@ fun PluginScope.messageText(
     placement: PluginMessagePlacement = PluginMessagePlacement.HEADER,
     text: (PluginMessageContext) -> String?,
 ) {
+    refreshOnChange()
     ui.registerMessage(
         pluginMessageContribution(id, title, placement, { context ->
             TextView(context).apply {

@@ -1,6 +1,8 @@
 package dev.doom2615.equicord.irccolors
 
 import dev.doom2615.equicord.decorate
+import dev.doom2615.equicord.serverId
+import dev.doom2615.equicord.setNameColor
 import dev.mantikafasi.manticord.plugins.api.ManticordPlugin
 import dev.mantikafasi.manticord.plugins.api.PluginScope
 import dev.mantikafasi.manticord.plugins.api.pluginSettings
@@ -19,8 +21,8 @@ class IrcColorsPlugin : ManticordPlugin {
     override fun start(scope: PluginScope): Completable = Completable.fromAction {
         scope.decorate { views, message ->
             val author = message.authorId ?: return@decorate
-            if (scope.settings.getBoolean(DMS_ONLY) && message.guildId != null) return@decorate
-            views.author?.setTextColor(userColor(author, scope.settings.getString(SEED)))
+            if (scope.settings.getBoolean(DMS_ONLY) && message.serverId != null) return@decorate
+            views.author?.setNameColor(userColor(author, scope.settings.getString(SEED)))
         }
     }
 }

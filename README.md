@@ -9,6 +9,7 @@ Ports of [Equicord](https://github.com/Equicord/Equicord) plugins to [Microcord]
 | BaseDecoder | Decodes Base64 text found in a message |  |
 | BetterTimeMention | Adds /time for durations and zoned times as Discord timestamps | A `/time` command instead of the `@time` menu |
 | BlockKeywords | Hides the text of messages containing blocked words | Hides text only, not attachments |
+| CharacterCounter | Counts characters while you type a message | No selected-text count |
 | ClearUrls | Removes tracking parameters from links you send | Rule names must match a parameter in full |
 | CopyFileContents | Copies the text of a text attachment | Up to 1 MB per file |
 | CopyProfileColors | Copies the colors of a profile theme |  |
@@ -19,6 +20,7 @@ Ports of [Equicord](https://github.com/Equicord/Equicord) plugins to [Microcord]
 | CustomTimestamps | Shows message times in your own format |  |
 | CustomUserColors | Colors chosen usernames the way you want | Chat only, IDs typed in settings |
 | DownloadAttachments | Downloads every attachment of a message | Android 9 and older may refuse |
+| ExportMessages | Saves a message as a text file in Downloads | One message at a time, no contact list |
 | FriendshipRanks | Shows how long you have been friends next to their messages | Text label, no badge art |
 | GoogleThat | Adds /googlethat to send a search link |  |
 | Ingtoninator | Adds a button that puts -ington on a random word |  |
@@ -34,7 +36,7 @@ Ports of [Equicord](https://github.com/Equicord/Equicord) plugins to [Microcord]
 | Moyai | Plays a sound when a moyai is sent in the open channel | Messages only, not reactions |
 | MutualGroupDms | Shows the group chats you share with a user on their profile | Profile section, not a tab |
 | NoReplyMention | Stops your replies from pinging the person you answer | No per-user exceptions |
-| NormalizeMessageLinks | Removes canary and ptb from message links |  |
+| NormalizeMessageLinks | Removes canary and ptb from message links | Received messages: new ones only, not loaded history |
 | PermissionsViewer | Shows the permissions of members and server roles | Server permissions only, no channel overrides |
 | PinIcon | Marks pinned messages with a pin |  |
 | PlatformIndicators | Shows which devices a message author is on |  |
@@ -46,13 +48,14 @@ Ports of [Equicord](https://github.com/Equicord/Equicord) plugins to [Microcord]
 | ServerInfo | Adds Server Info to the server menu |  |
 | ShowMeYourName | Shows usernames next to nicknames in chat |  |
 | ShowRolesInChat | Shows the highest role next to names in chat |  |
+| ShowTimeoutDuration | Shows how much longer a timeout lasts next to names in chat | Updates when the message redraws |
 | Signature | Adds your signature to the end of messages you send |  |
 | SilentMessage | Adds a button that sends the next message silently | Toggle not kept across restarts |
 | TalkInReverse | Adds a button that reverses the messages you send |  |
-| TextReplace | Replaces text in messages using your own rules | 5 rules, one scope for all |
+| TextReplace | Replaces text in messages using your own rules | 5 rules, one scope for all; received messages: new ones only, not loaded history |
 | Timezones | Shows the local time of people you choose | Zones typed in settings |
 | ToneIndicators | Explains tone indicators like /j under messages | Explanation under the message |
-| Unindent | Trims leading indentation from code blocks |  |
+| Unindent | Trims leading indentation from code blocks | Received messages: new ones only, not loaded history |
 | UnitConverter | Converts the units in a message | Temperature, length, mass |
 | UrlHighlighter | Highlights links matching your patterns |  |
 | UserVoiceShow | Shows the voice channel a user is in on their profile |  |
@@ -64,13 +67,15 @@ Ports of [Equicord](https://github.com/Equicord/Equicord) plugins to [Microcord]
 
 ## What is not ported
 
-Ported: plugins that work through the plugin API plus reading the app's data. Left out:
+Left out:
 
 - **Patches the app itself** (most of Equicord): UI tweaks, hidden channels, emoji and GIF pickers, voice and stream settings.
 - **Has to send messages or change things on Discord by itself:** e.g. scheduled messages, split messages, repeat, friend invites.
 - **Desktop or web only:** keybinds, hover actions, window and theme features.
 - **Already official Microcord plugins:** MessageLogger, ReviewDB, Translate, Last.fm presence.
 - **AnonymiseFileNames:** Microcord uploads the file's own name and ignores a plugin's rename.
+- **PreviewMessage:** the published SDK leaves out the libraries its message renderer needs.
+- **Would fit, not done yet:** ContentWarning, GithubRepos, ShowBadgesInChat, UserMessagesPronouns, VoiceChannelLog.
 - **CopyEmojiMarkdown:** Microcord has no emoji menu for plugins to add to yet.
 
 ## Build and test
